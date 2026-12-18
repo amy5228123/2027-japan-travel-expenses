@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="2027雙寶跨年🇯🇵" />
+  <meta name="apple-mobile-web-app-title" content="雪夜記帳" />
   <meta name="theme-color" content="#141B3A" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
@@ -236,10 +236,10 @@
       <div class="px-4 pt-3 pb-2.5 flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase leading-none">
-            2027 雙寶跨年🇯🇵 
+            2027 雙寶跨年 ／ WINTER EXPRESS
           </div>
           <div class="flex items-baseline gap-2 mt-1">
-            <h1 class="text-lg font-black tracking-tight text-snow truncate">旅費乘車券</h1>
+            <h1 class="text-lg font-black tracking-tight text-snow truncate">雪夜旅費乘車券</h1>
             <span class="text-xs font-medium text-snow/75 shrink-0">娟 &amp; 花</span>
           </div>
         </div>
@@ -394,6 +394,35 @@
           </div>
         </div>
 
+        <!-- 5.5 Tax-Free Platform Selector (2026/11/1 New Rules · Mastercard) -->
+        <div class="bg-ticket2/65 rounded-2xl p-3 border border-ink/15 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink/80">🧾 退稅登記（2026 新制）</span>
+            <span class="font-mono text-[10px] font-bold text-vermilion">退稅卡：Mastercard</span>
+          </div>
+          <div id="form-taxfree-platforms" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <!-- Populated by JS -->
+          </div>
+          <div id="form-taxfree-jpy-wrap" class="hidden pt-1 space-y-1.5 border-t border-dashed border-ink/15">
+            <div class="flex items-center justify-between text-[11px]">
+              <label for="form-taxfree-jpy" class="font-bold text-ink/75">退稅單未稅日圓（選填，精算手續費）</label>
+              <span id="form-taxfree-est-hint" class="num font-bold text-railGreen">未填將自動估算</span>
+            </div>
+            <div class="flex items-center bg-snow/90 rounded-xl px-3 py-1.5 border border-ink/20 focus-within:border-vermilion">
+              <span class="num text-base font-bold text-ink/60 mr-2 select-none">¥</span>
+              <input
+                id="form-taxfree-jpy"
+                type="number"
+                inputmode="numeric"
+                step="1"
+                min="0"
+                placeholder="例如：15000（免稅未稅額）"
+                class="num w-full text-base font-bold text-ink bg-transparent outline-none placeholder:text-ink/35"
+              />
+            </div>
+          </div>
+        </div>
+
         <!-- 6. Settled Toggle (Display on UI, Exclude from Calculation) -->
         <button
           id="btn-toggle-settled"
@@ -473,13 +502,14 @@
 
       const TABS = [
         { id: 'overview', label: '總覽', sub: '全趟', code: 'ALL', fullLabel: '整趟旅程總覽' },
+        { id: 'taxfree', label: '退稅', sub: '新制', code: 'TAX FREE', fullLabel: '日本退稅新制管理（Mastercard）' },
         { id: 'pre', label: '行前', sub: '預付', code: 'PRE', fullLabel: '行前預付（機票／飯店／票券）' },
-        { id: '2026-12-25', label: '12/25', sub: '五', code: 'DAY 01', fullLabel: '2026/12/25（五）' },
-        { id: '2026-12-26', label: '12/26', sub: '六', code: 'DAY 02', fullLabel: '2026/12/26（六）' },
-        { id: '2026-12-27', label: '12/27', sub: '日', code: 'DAY 03', fullLabel: '2026/12/27（日）' },
-        { id: '2026-12-28', label: '12/28', sub: '一', code: 'DAY 04', fullLabel: '2026/12/28（一）' },
-        { id: '2026-12-29', label: '12/29', sub: '二', code: 'DAY 05', fullLabel: '2026/12/29（二）' },
-        { id: '2026-12-30', label: '12/30', sub: '三', code: 'DAY 06', fullLabel: '2026/12/30（三）' },
+        { id: '2026-12-25', label: '12/25', sub: '五', code: 'DAY 01', fullLabel: '2026/12/25（五）DAY 01' },
+        { id: '2026-12-26', label: '12/26', sub: '六', code: 'DAY 02', fullLabel: '2026/12/26（六）DAY 02' },
+        { id: '2026-12-27', label: '12/27', sub: '日', code: 'DAY 03', fullLabel: '2026/12/27（日）DAY 03' },
+        { id: '2026-12-28', label: '12/28', sub: '一', code: 'DAY 04', fullLabel: '2026/12/28（一）DAY 04' },
+        { id: '2026-12-29', label: '12/29', sub: '二', code: 'DAY 05', fullLabel: '2026/12/29（二）DAY 05' },
+        { id: '2026-12-30', label: '12/30', sub: '三', code: 'DAY 06', fullLabel: '2026/12/30（三）DAY 06' },
         { id: '2026-12-31', label: '12/31', sub: '跨年', code: 'DAY 07', fullLabel: '2026/12/31（四）DAY 07 跨年夜' },
         { id: '2027-01-01', label: '1/1', sub: '五', code: 'DAY 08', fullLabel: '2027/01/01（五）DAY 08' },
         { id: '2027-01-02', label: '1/2', sub: '六', code: 'DAY 09', fullLabel: '2027/01/02（六）DAY 09' },
@@ -487,7 +517,183 @@
         { id: '2027-01-04', label: '1/4', sub: '一', code: 'DAY 11', fullLabel: '2027/01/04（一）DAY 11' }
       ];
 
-      const DAY_TABS = TABS.filter(function (t) { return t.id !== 'overview'; });
+      const DAY_TABS = TABS.filter(function (t) { return t.id !== 'overview' && t.id !== 'taxfree'; });
+
+      const TAX_FREE_PLATFORMS = [
+        {
+          id: 'jtax',
+          name: 'J-TaxRefund',
+          short: 'J-Tax',
+          org: 'J&J',
+          stores: 'MEGA 唐吉訶德、Bic Camera、松本清、大國、鶴羽、UNIQLO、GU、無印',
+          feeLabel: '0%～1%',
+          feeRate: 0.005, // Conservative midpoint; note 0% at Donki/Bic
+          color: '#3D6AA8',
+          supportsCash: true
+        },
+        {
+          id: 'globalblue',
+          name: 'Global Blue',
+          short: 'Global Blue',
+          org: '環球藍聯',
+          stores: 'JR 名古屋高島屋、松坂屋、大丸、三越伊勢丹、阪急、Yodobashi、愛電王',
+          feeLabel: '未稅 2.3% 起',
+          feeRate: 0.023,
+          color: '#C8342B',
+          supportsCash: true
+        },
+        {
+          id: 'jprefund',
+          name: 'JPrefund',
+          short: 'JPrefund',
+          org: 'SmartDetax',
+          stores: 'HANDS、AEON Mall、PARCO、阿卡將本舖、3COINS',
+          feeLabel: '1.1%～2.5%',
+          feeRate: 0.025,
+          color: '#4F8A5B',
+          supportsCash: true
+        },
+        {
+          id: 'pievat',
+          name: 'PIE VAT',
+          short: 'PIE VAT',
+          org: '強制 App',
+          stores: '三井 Outlet Park、LaLaport、SHIBUYA109、Montbell',
+          feeLabel: '1.5%～3%',
+          feeRate: 0.023,
+          color: '#A37A1F',
+          supportsCash: false
+        }
+      ];
+
+      function getTaxFreePlatform(id) {
+        return TAX_FREE_PLATFORMS.find(function (p) { return p.id === id; }) || null;
+      }
+
+      function roundTo50(val) {
+        return Math.round(val / 50) * 50;
+      }
+
+      // Layer 2 Cash Japan fee per receipt: 10% of remaining refund, min ¥100, max ¥500, rounded to ¥50
+      function calcCashJapanFee(netRefundJPY) {
+        if (netRefundJPY <= 0) return 0;
+        const raw = roundTo50(netRefundJPY * 0.10);
+        return Math.min(500, Math.max(100, raw));
+      }
+
+      function getItemPreTaxJPY(item) {
+        const explicit = Number(item.taxFreeJpy);
+        if (explicit && explicit > 0) return Math.round(explicit);
+        // Fallback estimate from TWD using DEFAULT_RATE (0.215) assuming 10% tax-included paid
+        const twd = toTWD(item.amount, item.currency);
+        const rate = state.rate > 0 ? state.rate : DEFAULT_RATE;
+        return Math.round((twd / rate) / 1.1);
+      }
+
+      function evaluatePlatform(platform, items) {
+        let totalTWD = 0;
+        let totalPreTaxJPY = 0;
+        let totalBaseTaxJPY = 0;
+        let totalAfterFeeJPY = 0;
+        let totalCashJapanFeeJPY = 0;
+        let hasHighReceipt = false;
+        let hasCrossReceipt = false;
+
+        const details = items.map(function (item) {
+          const twd = toTWD(item.amount, item.currency);
+          const isEstimated = !(Number(item.taxFreeJpy) > 0);
+          const preTaxJPY = getItemPreTaxJPY(item);
+          const baseTaxJPY = Math.round(preTaxJPY * 0.10);
+          const platformFeeJPY = Math.round(preTaxJPY * platform.feeRate);
+          const netAfterFeeJPY = Math.max(0, baseTaxJPY - platformFeeJPY);
+          const cashFeeJPY = platform.supportsCash ? calcCashJapanFee(netAfterFeeJPY) : 0;
+
+          if (netAfterFeeJPY >= 25000) hasHighReceipt = true;
+          else if (netAfterFeeJPY >= 16700) hasCrossReceipt = true;
+
+          totalTWD += twd;
+          totalPreTaxJPY += preTaxJPY;
+          totalBaseTaxJPY += baseTaxJPY;
+          totalAfterFeeJPY += netAfterFeeJPY;
+          totalCashJapanFeeJPY += cashFeeJPY;
+
+          return {
+            item: item,
+            twd: twd,
+            preTaxJPY: preTaxJPY,
+            isEstimated: isEstimated,
+            baseTaxJPY: baseTaxJPY,
+            netAfterFeeJPY: netAfterFeeJPY,
+            cashFeeJPY: cashFeeJPY
+          };
+        });
+
+        // Mastercard conversion estimate for Global Blue (2%–4% per guide)
+        const mcFeeLowJPY = Math.round(totalAfterFeeJPY * 0.02);
+        const mcFeeHighJPY = Math.round(totalAfterFeeJPY * 0.04);
+
+        let recTitle = '建議綁 Mastercard';
+        let recTone = 'card'; // 'card' | 'cash' | 'cross'
+        let recDesc = '';
+
+        if (items.length === 0) {
+          if (platform.id === 'jtax') {
+            recDesc = '務必綁 Mastercard（勿用 Visa、勿領現）；單筆實退低於 ¥2,000 綁 Visa 易被加收 US$0.7。';
+          } else if (platform.id === 'globalblue') {
+            recDesc = '小中額退 Mastercard；單張實退達 ¥25,000↑（約未稅 25.6 萬日圓）再改去機場 Cash Japan 領現。';
+          } else if (platform.id === 'jprefund') {
+            recDesc = '買多筆建議綁 Mastercard（只做一次 eKYC）；整趟僅 1 筆小額可考慮機場領現。';
+          } else {
+            recDesc = '唯一強制下載 App，且不支援機場領現，務必綁定 Mastercard。';
+          }
+        } else if (platform.id === 'jtax') {
+          recTitle = '務必綁 Mastercard';
+          recTone = 'card';
+          recDesc = '店家端手續費最低（0%～1%）；若改領現 ' + items.length + ' 張會被扣 ' + fmtJPY(totalCashJapanFeeJPY) + '，退 MC 最划算（勿用 Visa）。';
+        } else if (platform.id === 'pievat') {
+          recTitle = '務必綁 Mastercard（須裝 App）';
+          recTone = 'card';
+          recDesc = 'PIE VAT 不支援 Cash Japan 機場領現，請下載 App 並綁定本人 Mastercard 退日圓（JPY）。';
+        } else if (platform.id === 'jprefund') {
+          if (items.length === 1 && totalAfterFeeJPY <= 5000) {
+            recTitle = '可考慮：機場 Cash Japan 領現';
+            recTone = 'cross';
+            recDesc = '目前僅 1 筆（預估領現費 ' + fmtJPY(totalCashJapanFeeJPY) + '）。若不想做護照＋人臉 eKYC 驗證可改領現；不介意驗證則退 Mastercard 最省。';
+          } else {
+            recTitle = '建議綁 Mastercard';
+            recTone = 'card';
+            recDesc = '共有 ' + items.length + ' 筆，若改領現會被每張獨立扣除合計 ' + fmtJPY(totalCashJapanFeeJPY) + '；註冊一次綁 Mastercard 更省事省錢。';
+          }
+        } else if (platform.id === 'globalblue') {
+          if (hasHighReceipt || (totalCashJapanFeeJPY > 0 && totalCashJapanFeeJPY < mcFeeLowJPY)) {
+            recTitle = '建議：改去機場 Cash Japan 領現';
+            recTone = 'cash';
+            recDesc = '含單筆實退 ≥ ¥25,000 大額收據（領現封頂 ¥500/張），合計領現費 ' + fmtJPY(totalCashJapanFeeJPY) + '，優於退 MC 約 ' + fmtJPY(mcFeeLowJPY) + '～' + fmtJPY(mcFeeHighJPY) + ' 匯差。';
+          } else if (hasCrossReceipt) {
+            recTitle = '交叉區間：看現場報價決定';
+            recTone = 'cross';
+            recDesc = '單筆落於 ¥16,700～¥24,999。合計領現費 ' + fmtJPY(totalCashJapanFeeJPY) + ' vs. 退 MC 約 ' + fmtJPY(mcFeeLowJPY) + '～' + fmtJPY(mcFeeHighJPY) + '，可依當下匯率報價決定。';
+          } else {
+            recTitle = '建議綁 Mastercard';
+            recTone = 'card';
+            recDesc = '目前單筆金額偏小；若去機場領現 ' + items.length + ' 張會被扣 ' + fmtJPY(totalCashJapanFeeJPY) + '，通常高於退 MC 匯差（約 ' + fmtJPY(mcFeeLowJPY) + '～' + fmtJPY(mcFeeHighJPY) + '）。';
+          }
+        }
+
+        return {
+          details: details,
+          totalTWD: totalTWD,
+          totalPreTaxJPY: totalPreTaxJPY,
+          totalBaseTaxJPY: totalBaseTaxJPY,
+          totalAfterFeeJPY: totalAfterFeeJPY,
+          totalCashJapanFeeJPY: totalCashJapanFeeJPY,
+          mcFeeLowJPY: mcFeeLowJPY,
+          mcFeeHighJPY: mcFeeHighJPY,
+          recTitle: recTitle,
+          recTone: recTone,
+          recDesc: recDesc
+        };
+      }
 
       const CATEGORIES = [
         { id: 'food', emoji: '🍜', name: '餐飲美食', short: '餐飲', color: '#C8342B' },
@@ -662,7 +868,8 @@
         category: 'food',
         payer: '娟',
         splitType: 'split',
-        settled: false
+        settled: false,
+        taxFreePlatform: ''
       };
 
       let openDetailFilter = null; // { type: 'category'|'payer', value: string }
@@ -868,12 +1075,14 @@
         container.innerHTML = TABS.map(function (tab) {
           const isActive = state.activeTab === tab.id;
           const isNYE = tab.id === '2026-12-31';
-          const count = tab.id === 'overview' ? state.expenses.length : (counts[tab.id] || 0);
+          const isTaxTab = tab.id === 'taxfree';
+          const taxFreeCount = state.expenses.filter(function (e) { return Boolean(e.taxFreePlatform); }).length;
+          const count = tab.id === 'overview' ? state.expenses.length : (isTaxTab ? taxFreeCount : (counts[tab.id] || 0));
 
           let tabClass = '';
           if (isActive) {
             tabClass = 'bg-ticket text-ink border-vermilion shadow-md -translate-y-0.5';
-          } else if (isNYE) {
+          } else if (isNYE || isTaxTab) {
             tabClass = 'bg-night2/85 text-gold border-gold/60 hover:bg-night2';
           } else {
             tabClass = 'bg-night2/60 text-snow/80 border-snow/15 hover:border-gold/40 hover:text-snow';
@@ -881,7 +1090,7 @@
 
           const subClass = isActive
             ? 'text-vermilion font-bold'
-            : (isNYE ? 'text-gold' : 'text-snow/50');
+            : ((isNYE || isTaxTab) ? 'text-gold' : 'text-snow/50');
 
           const dotHtml = (tab.id !== 'overview' && count > 0)
             ? '<span class="w-1.5 h-1.5 rounded-full bg-vermilion absolute top-1.5 right-1.5"></span>'
@@ -922,6 +1131,10 @@
         const settledBadge = item.settled
           ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-railGreen text-snow font-bold">✓ 已結清</span>'
           : '';
+        const tfPlatform = item.taxFreePlatform ? getTaxFreePlatform(item.taxFreePlatform) : null;
+        const taxBadge = tfPlatform
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-night text-gold font-bold">🧾 ' + tfPlatform.short + '</span>'
+          : '';
         const tiltClass = (idx % 2 === 0) ? 'ticket-tilt-l' : 'ticket-tilt-r';
         const amountClass = item.settled ? 'num text-base font-bold text-ink/55 line-through leading-tight' : 'num text-base font-bold text-ink leading-tight';
         const subAmountHtml = item.settled
@@ -940,6 +1153,7 @@
                       '<div class="flex items-center flex-wrap gap-1.5 mt-1">' +
                         '<span class="text-[11px] font-medium text-ink/60">' + cat.name + '</span>' +
                         dateBadge +
+                        taxBadge +
                         settledBadge +
                         sampleBadge +
                       '</div>' +
@@ -1386,12 +1600,191 @@
         modal.classList.remove('flex');
       }
 
+      function renderTaxFreeView() {
+        const allTfItems = state.expenses.filter(function (e) { return Boolean(e.taxFreePlatform); });
+        let grandAfterFeeJPY = 0;
+        let grandCashFeeJPY = 0;
+        TAX_FREE_PLATFORMS.forEach(function (p) {
+          const pItems = allTfItems.filter(function (e) { return e.taxFreePlatform === p.id; });
+          const res = evaluatePlatform(p, pItems);
+          grandAfterFeeJPY += res.totalAfterFeeJPY;
+          grandCashFeeJPY += res.totalCashJapanFeeJPY;
+        });
+
+        const platformCardsHtml = TAX_FREE_PLATFORMS.map(function (p, pIdx) {
+          const pItems = allTfItems
+            .filter(function (e) { return e.taxFreePlatform === p.id; })
+            .sort(function (a, b) {
+              if (a.date !== b.date) return a.date.localeCompare(b.date);
+              return (a.createdAt || 0) - (b.createdAt || 0);
+            });
+          const res = evaluatePlatform(p, pItems);
+
+          let recBadgeClass = 'bg-railBlue/15 border-railBlue text-railBlue';
+          let recIcon = '💳';
+          if (res.recTone === 'cash') {
+            recBadgeClass = 'bg-vermilion/15 border-vermilion text-vermilion';
+            recIcon = '💴';
+          } else if (res.recTone === 'cross') {
+            recBadgeClass = 'bg-mustard/15 border-mustard text-mustard';
+            recIcon = '⚖️';
+          }
+
+          let rowsHtml = '';
+          if (res.details.length === 0) {
+            rowsHtml =
+              '<div class="text-center py-4 px-2 rounded-xl bg-ticket2/50 border border-dashed border-ink/20">' +
+                '<div class="text-xs text-ink/60">目前尚無 ' + p.name + ' 退稅紀錄</div>' +
+                '<button type="button" data-add-taxfree="' + p.id + '" class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-night text-gold text-[11px] font-bold active:scale-95 transition">＋ 記一筆 ' + p.short + '</button>' +
+              '</div>';
+          } else {
+            rowsHtml =
+              '<div class="overflow-x-auto no-scrollbar rounded-xl border border-ink/15 bg-snow/75">' +
+                '<table class="w-full text-xs text-left border-collapse">' +
+                  '<thead>' +
+                    '<tr class="bg-ticket2/90 text-ink/70 border-b border-ink/15">' +
+                      '<th class="py-2 px-2.5 font-bold whitespace-nowrap">日期</th>' +
+                      '<th class="py-2 px-2 font-bold">商店／品項</th>' +
+                      '<th class="py-2 px-2.5 font-bold text-right whitespace-nowrap">台幣／預估¥</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' +
+                    res.details.map(function (d) {
+                      const label = d.item.note ? escapeHtml(d.item.note) : getCategory(d.item.category).name;
+                      const estPrefix = d.isEstimated ? '估 ' : '';
+                      return (
+                        '<tr class="border-b border-dashed border-ink/15 last:border-b-0">' +
+                          '<td class="py-2 px-2.5 font-mono text-[11px] text-ink/75 whitespace-nowrap align-top">' + getTabInfo(d.item.date).label + '</td>' +
+                          '<td class="py-2 px-2 align-top">' +
+                            '<div class="font-bold text-ink leading-snug">' + label + '</div>' +
+                            '<div class="mt-1 flex items-center gap-2">' +
+                              '<button type="button" data-action="edit" data-id="' + escapeHtml(d.item.id) + '" class="text-[10px] font-bold text-railBlue underline">編輯</button>' +
+                              '<button type="button" data-action="delete" data-id="' + escapeHtml(d.item.id) + '" class="text-[10px] font-bold text-vermilion underline">刪除</button>' +
+                            '</div>' +
+                          '</td>' +
+                          '<td class="py-2 px-2.5 text-right whitespace-nowrap align-top">' +
+                            '<div class="num font-bold text-ink">' + fmtTWD(d.twd) + '</div>' +
+                            '<div class="num text-[10px] text-ink/60">' + estPrefix + fmtJPY(d.preTaxJPY) + '</div>' +
+                          '</td>' +
+                        '</tr>'
+                      );
+                    }).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>';
+          }
+
+          const tiltClass = (pIdx % 2 === 0) ? 'ticket-tilt-l' : 'ticket-tilt-r';
+          const costCompareHtml = (pItems.length > 0)
+            ? (
+                '<div class="grid grid-cols-2 gap-2 text-[11px] bg-ticket2/70 rounded-xl p-2.5 border border-ink/10">' +
+                  '<div>' +
+                    '<div class="text-ink/60">未稅總額／預估實退</div>' +
+                    '<div class="num font-bold text-ink mt-0.5">' + fmtJPY(res.totalPreTaxJPY) + ' ／ <span class="text-railGreen">' + fmtJPY(res.totalAfterFeeJPY) + '</span></div>' +
+                  '</div>' +
+                  '<div class="border-l border-dashed border-ink/20 pl-2">' +
+                    '<div class="text-ink/60">' + (p.supportsCash ? '機場領現費（每張計）' : '機場領現') + '</div>' +
+                    '<div class="num font-bold text-vermilion mt-0.5">' + (p.supportsCash ? fmtJPY(res.totalCashJapanFeeJPY) : '不支援領現') + '</div>' +
+                  '</div>' +
+                '</div>'
+              )
+            : '';
+
+          return (
+            '<section class="ticket-card ' + tiltClass + '">' +
+              '<div class="h-1.5 w-full" style="background-color:' + p.color + ';"></div>' +
+              '<div class="p-4 space-y-3">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div>' +
+                    '<div class="flex items-center gap-1.5">' +
+                      '<h3 class="text-base font-black text-ink">' + p.name + '</h3>' +
+                      '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-ticket2 text-ink/75 font-bold">' + p.org + '</span>' +
+                    '</div>' +
+                    '<div class="text-[11px] text-ink/65 mt-0.5 leading-snug">' + p.stores + '</div>' +
+                  '</div>' +
+                  '<div class="text-right shrink-0">' +
+                    '<div class="font-mono text-[10px] text-ink/55">平台手續費</div>' +
+                    '<div class="num text-xs font-bold text-vermilion">' + p.feeLabel + '</div>' +
+                    '<div class="text-[10px] font-bold text-ink/60 mt-0.5">' + pItems.length + ' 筆</div>' +
+                  '</div>' +
+                '</div>' +
+
+                rowsHtml +
+                costCompareHtml +
+
+                '<div class="rounded-xl p-3 border ' + recBadgeClass + '">' +
+                  '<div class="text-xs font-black flex items-center gap-1.5"><span>' + recIcon + '</span><span>' + res.recTitle + '</span></div>' +
+                  '<p class="text-[11px] text-ink/85 mt-1 leading-relaxed">' + res.recDesc + '</p>' +
+                '</div>' +
+
+                (pItems.length > 0
+                  ? '<div class="flex justify-end"><button type="button" data-add-taxfree="' + p.id + '" class="px-3 py-1 rounded-full bg-ticket2 hover:bg-ink hover:text-snow text-[11px] font-bold text-ink transition">＋ 再記一筆 ' + p.short + '</button></div>'
+                  : '') +
+              '</div>' +
+            '</section>'
+          );
+        }).join('');
+
+        return (
+          // Tax-Free Hero Summary Ticket
+          '<section class="ticket-card">' +
+            '<div class="ticket-stripe"></div>' +
+            '<div class="p-4">' +
+              '<div class="font-mono text-[10px] tracking-[0.16em] text-vermilion font-bold uppercase">TAX-FREE REFUND ・ 2026/11/1 新制</div>' +
+              '<h2 class="text-base font-black text-ink mt-0.5">四大退稅平台分類與試算</h2>' +
+              '<p class="text-[11px] text-ink/70 mt-1 leading-relaxed">主力統一綁定 <strong>Mastercard</strong>，結帳與退稅幣別一律選 <strong>日圓（JPY）</strong>。未填未稅日圓時，會以匯率 ' + state.rate + ' 自動反推估算。</p>' +
+            '</div>' +
+            '<div class="bg-ticket2/85 px-4 py-3 ticket-dash grid grid-cols-3 gap-2 text-center text-xs">' +
+              '<div>' +
+                '<div class="text-[10px] text-ink/60 font-bold">退稅筆數</div>' +
+                '<div class="num text-base font-bold text-ink mt-0.5">' + allTfItems.length + ' 筆</div>' +
+              '</div>' +
+              '<div class="border-x border-dashed border-ink/20 px-1">' +
+                '<div class="text-[10px] text-ink/60 font-bold">預估扣平台後</div>' +
+                '<div class="num text-base font-bold text-railGreen mt-0.5">' + fmtJPY(grandAfterFeeJPY) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="text-[10px] text-ink/60 font-bold">若全領現手續費</div>' +
+                '<div class="num text-base font-bold text-vermilion mt-0.5">' + fmtJPY(grandCashFeeJPY) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          // 4 Platform Ticket Cards
+          '<div class="space-y-4">' + platformCardsHtml + '</div>' +
+
+          // Compact Departure Checklist & Key Malls Reference
+          '<details class="rounded-2xl bg-night2/75 border border-gold/30 p-4 text-snow">' +
+            '<summary class="cursor-pointer font-bold text-sm text-gold flex items-center justify-between list-none">' +
+              '<span>✈️ 1/4 關西機場（KIX）離境與商場速查</span>' +
+              '<span class="text-xs text-snow/60">點開 ▾</span>' +
+            '</summary>' +
+            '<div class="mt-3 pt-3 border-t border-snow/15 space-y-2.5 text-xs text-snow/85 leading-relaxed">' +
+              '<div><strong class="text-gold">華航 CI177（20:10 起飛）</strong>：請提早 3 小時抵 T1 4F 出境大廳，<strong>託運行李前</strong>先刷海關自助機台（KIOSK）或開 VJW 確認（🟢 綠燈直接託運／🔴 紅燈帶商品查驗）。</div>' +
+              '<div><strong class="text-gold">領現位置</strong>：若有選機場領現，過完安檢與出境審查後，前往 3F「Cash Japan」領日圓現鈔。</div>' +
+              '<div><strong class="text-gold">重點商場退稅點</strong>：' +
+                '<ul class="list-disc pl-4 mt-1 space-y-1 text-[11px] text-snow/80">' +
+                  '<li><strong>12/28 高島屋 11F</strong>（19:30止）：主要 Global Blue，不適用 5% 優惠卡。</li>' +
+                  '<li><strong>12/29 松坂屋 本館 6F</strong>：Global Blue，可先領 5% 券（須插實體卡／現金）。</li>' +
+                  '<li><strong>HANDS</strong>（名駅／松坂屋南館 B1）：多為 JPrefund，須店內辦理，鞋墊現穿勿退。</li>' +
+                  '<li><strong>12/30 AEON 熱田</strong>：常見 JPrefund／Planet（接駁末班 20:35）。</li>' +
+                  '<li><strong>MEGA 唐吉訶德 新世界</strong>：J-TaxRefund（0%），先開即時優惠券再結帳。</li>' +
+                  '<li><strong>1/3 BEAMS JAPAN 神戶</strong>：支援免稅（看收據 QR Code），週日營業至 19:00。</li>' +
+                '</ul>' +
+              '</div>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
       function renderApp() {
         renderHeader();
         renderTabs();
         const main = document.getElementById('main-content');
         if (state.activeTab === 'overview') {
           main.innerHTML = renderOverview();
+        } else if (state.activeTab === 'taxfree') {
+          main.innerHTML = renderTaxFreeView();
         } else {
           main.innerHTML = renderDayView(state.activeTab);
         }
@@ -1422,6 +1815,15 @@
             '</button>'
           );
         }).join('');
+
+        const tfContainer = document.getElementById('form-taxfree-platforms');
+        if (tfContainer) {
+          const noneBtn = '<button type="button" data-taxfree="" class="taxfree-pill shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition">不退稅</button>';
+          const platBtns = TAX_FREE_PLATFORMS.map(function (p) {
+            return '<button type="button" data-taxfree="' + p.id + '" class="taxfree-pill shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition">' + p.short + '</button>';
+          }).join('');
+          tfContainer.innerHTML = noneBtn + platBtns;
+        }
       }
 
       function syncFormButtonStates() {
@@ -1456,6 +1858,18 @@
             (active ? 'bg-night text-gold border-night' : 'bg-snow/75 border-ink/20 text-ink/75');
         });
 
+        document.querySelectorAll('.taxfree-pill').forEach(function (btn) {
+          const active = btn.getAttribute('data-taxfree') === (formDraft.taxFreePlatform || '');
+          btn.className = 'taxfree-pill shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition ' +
+            (active ? 'bg-night text-gold border-night' : 'bg-snow/75 border-ink/20 text-ink/75');
+        });
+        const jpyWrap = document.getElementById('form-taxfree-jpy-wrap');
+        if (jpyWrap) {
+          if (formDraft.taxFreePlatform) jpyWrap.classList.remove('hidden');
+          else jpyWrap.classList.add('hidden');
+        }
+        updateTaxFreeHint();
+
         const settledBtn = document.getElementById('btn-toggle-settled');
         const settledBadge = document.getElementById('settled-toggle-badge');
         if (settledBtn && settledBadge) {
@@ -1474,10 +1888,27 @@
       }
 
       function updateAmountPreview() {
-        // Pure TWD mode — no currency conversion preview needed
+        updateTaxFreeHint();
       }
 
-      function openExpenseModal(editItem) {
+      function updateTaxFreeHint() {
+        const hintEl = document.getElementById('form-taxfree-est-hint');
+        if (!hintEl || !formDraft.taxFreePlatform) return;
+        const jpyVal = parseFloat(document.getElementById('form-taxfree-jpy').value);
+        if (jpyVal && jpyVal > 0) {
+          hintEl.textContent = '預估10%稅額 ' + fmtJPY(jpyVal * 0.10);
+        } else {
+          const twdVal = parseFloat(document.getElementById('form-amount').value);
+          if (twdVal && twdVal > 0) {
+            const estPreTax = Math.round((twdVal / state.rate) / 1.1);
+            hintEl.textContent = '未填將估未稅 ' + fmtJPY(estPreTax);
+          } else {
+            hintEl.textContent = '未填將自動估算';
+          }
+        }
+      }
+
+      function openExpenseModal(editItem, presetTaxFree) {
         const modal = document.getElementById('expense-modal');
         const titleEl = document.getElementById('expense-modal-title');
         const submitBtn = document.getElementById('btn-submit-expense');
@@ -1494,11 +1925,13 @@
           formDraft.payer = editItem.payer || '娟';
           formDraft.splitType = editItem.splitType || 'split';
           formDraft.settled = Boolean(editItem.settled);
+          formDraft.taxFreePlatform = editItem.taxFreePlatform || '';
+          document.getElementById('form-taxfree-jpy').value = (editItem.taxFreeJpy && editItem.taxFreeJpy > 0) ? editItem.taxFreeJpy : '';
         } else {
           titleEl.textContent = '新增一筆消費';
           submitBtn.textContent = '儲存這筆消費';
           document.getElementById('form-id').value = '';
-          const defaultDate = state.activeTab === 'overview' ? '2026-12-25' : state.activeTab;
+          const defaultDate = (state.activeTab === 'overview' || state.activeTab === 'taxfree') ? '2026-12-25' : state.activeTab;
           document.getElementById('form-date').value = defaultDate;
           document.getElementById('form-amount').value = '';
           document.getElementById('form-note').value = '';
@@ -1507,6 +1940,8 @@
           formDraft.payer = '娟';
           formDraft.splitType = 'split';
           formDraft.settled = false;
+          formDraft.taxFreePlatform = presetTaxFree || '';
+          document.getElementById('form-taxfree-jpy').value = '';
         }
 
         syncFormButtonStates();
@@ -1638,7 +2073,7 @@
       }
 
       function exportCSV() {
-        const headers = ['日期', '分類', '備註', '付款人', '分帳方式', '金額(TWD)', '已結清'];
+        const headers = ['日期', '分類', '備註', '付款人', '分帳方式', '金額(TWD)', '已結清', '退稅公司', '退稅未稅日圓(¥)'];
         const rows = [headers.join(',')];
 
         state.expenses.forEach(function (item) {
@@ -1651,7 +2086,9 @@
             item.payer,
             getSplitLabel(item.splitType),
             Math.round(toTWD(item.amount, item.currency)),
-            item.settled ? '是' : '否'
+            item.settled ? '是' : '否',
+            item.taxFreePlatform ? (getTaxFreePlatform(item.taxFreePlatform) || {}).name || '' : '',
+            item.taxFreeJpy > 0 ? item.taxFreeJpy : ''
           ].map(function (v) {
             return '"' + String(v).replace(/"/g, '""') + '"';
           });
@@ -1701,6 +2138,8 @@
                 amount: Number(item.amount),
                 note: String(item.note || ''),
                 settled: Boolean(item.settled),
+                taxFreePlatform: item.taxFreePlatform || '',
+                taxFreeJpy: Number(item.taxFreeJpy) || 0,
                 isSample: Boolean(item.isSample),
                 createdAt: item.createdAt || Date.now()
               };
@@ -1775,6 +2214,12 @@
             return;
           }
 
+          const addTfBtn = e.target.closest('[data-add-taxfree]');
+          if (addTfBtn) {
+            openExpenseModal(null, addTfBtn.getAttribute('data-add-taxfree'));
+            return;
+          }
+
           const openPayerBtn = e.target.closest('[data-open-payer]');
           if (openPayerBtn) {
             openPayerModal(openPayerBtn.getAttribute('data-open-payer'));
@@ -1833,6 +2278,7 @@
         });
 
         document.getElementById('form-amount').addEventListener('input', updateAmountPreview);
+        document.getElementById('form-taxfree-jpy').addEventListener('input', updateTaxFreeHint);
 
         document.getElementById('expense-form').addEventListener('click', function (e) {
           const currBtn = e.target.closest('.currency-btn');
@@ -1883,6 +2329,12 @@
           if (noteChip) {
             const noteInput = document.getElementById('form-note');
             noteInput.value = noteChip.getAttribute('data-quick-note');
+            return;
+          }
+          const tfPill = e.target.closest('.taxfree-pill');
+          if (tfPill) {
+            formDraft.taxFreePlatform = tfPill.getAttribute('data-taxfree');
+            syncFormButtonStates();
             return;
           }
           if (e.target.closest('#btn-toggle-settled')) {
@@ -1936,6 +2388,9 @@
           const editId = document.getElementById('form-id').value;
           const dateVal = document.getElementById('form-date').value;
           const noteVal = document.getElementById('form-note').value.trim();
+          const tfPlatformVal = formDraft.taxFreePlatform || '';
+          const tfJpyRaw = parseFloat(document.getElementById('form-taxfree-jpy').value);
+          const tfJpyVal = (tfPlatformVal && tfJpyRaw > 0 && !isNaN(tfJpyRaw)) ? Math.round(tfJpyRaw) : 0;
 
           if (editId) {
             state.expenses = state.expenses.map(function (item) {
@@ -1949,6 +2404,8 @@
                 amount: amountVal,
                 note: noteVal,
                 settled: Boolean(formDraft.settled),
+                taxFreePlatform: tfPlatformVal,
+                taxFreeJpy: tfJpyVal,
                 isSample: false
               });
             });
@@ -1964,6 +2421,8 @@
               amount: amountVal,
               note: noteVal,
               settled: Boolean(formDraft.settled),
+              taxFreePlatform: tfPlatformVal,
+              taxFreeJpy: tfJpyVal,
               isSample: false,
               createdAt: Date.now()
             });
